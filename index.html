@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .container {
+      text-align: center;
+      color: white;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      animation: fadeIn 2s ease-in-out forwards;
+    }
+
+    .message {
+      font-size: 1.3rem;
+      width: 90%;
+      max-width: 500px;
+      margin: 0 auto 2rem auto;
+      white-space: pre-line;
+      border-right: 2px solid white;
+      display: inline-block;
+      overflow: hidden;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .particle {
+      position: absolute;
+      font-size: 1.5rem;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      from { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    .question {
+      margin-top: 2rem;
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+
+    .buttons {
+      margin-top: 1rem;
+    }
+
+    button {
+      font-size: 1.2rem;
+      padding: 0.5rem 1.5rem;
+      margin: 0 1rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .yes {
+      background: #ff4e78;
+      color: white;
+    }
+
+    .no {
+      background: #555;
+      color: white;
+      position: relative;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .photo {
+      margin-top: 2rem;
+      max-width: 250px;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎂 Happy Birthday, Sayangku ❤️</h1>
+    <div class="message" id="message"></div>
+
+    <div class="question hidden" id="question">
+      Mau selamanya sama aku nggak? 💕
+      <div class="buttons">
+        <button class="yes" id="yesBtn">Yes 😘</button>
+        <button class="no" id="noBtn">No 😝</button>
+      </div>
+      <img id="photo" class="photo hidden" src="https://i.postimg.cc/1R0VHG7v/1757140543781.jpg" alt="Kita">
+    </div>
+  </div>
+
+  <audio id="bgMusic" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Typing effect
+    const text = "Hari ini spesial banget, karena dunia dikasih hadiah terindah...\nYaitu KAMU 🥰\n\nSemoga bahagia selalu, sehat, dan semua mimpi indahmu tercapai.\nAku selalu ada buatmu ❤️";
+    let i = 0;
+    const speed = 50;
+    function typeWriter() {
+      if (i < text.length) {
+        document.getElementById("message").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, speed);
+      } else {
+        // Munculkan pertanyaan setelah selesai ngetik
+        document.getElementById("question").classList.remove("hidden");
+      }
+    }
+    window.onload = typeWriter;
+
+    // Confetti & hearts animation
+    function createParticle() {
+      const particle = document.createElement("div");
+      particle.classList.add("particle");
+      particle.style.left = Math.random() * 100 + "vw";
+      particle.style.animationDuration = 3 + Math.random() * 3 + "s";
+      particle.innerHTML = Math.random() > 0.5 ? "❤️" : "💖";
+      document.body.appendChild(particle);
+      setTimeout(() => particle.remove(), 6000);
+    }
+    setInterval(createParticle, 300);
+
+    // Musik hanya jalan setelah interaksi user
+    document.body.addEventListener("click", () => {
+      const music = document.getElementById("bgMusic");
+      music.play().catch(() => {});
+    }, { once: true });
+
+    // Tombol No lari
+    const noBtn = document.getElementById("noBtn");
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 200 - 100;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    // Tombol Yes klik → tampilkan foto
+    document.getElementById("yesBtn").addEventListener("click", () => {
+      document.getElementById("photo").classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>
